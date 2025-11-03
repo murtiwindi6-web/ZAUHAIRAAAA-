@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Pou Game 🐾</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to top right, #a5d8ff, #fbc2eb);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      color: #4b3f72;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #fff;
+    }
+
+    #pou {
+      width: 180px;
+      height: 200px;
+      background: #c49a6c;
+      border-radius: 100px 100px 90px 90px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s;
+    }
+
+    #pou::before, #pou::after {
+      content: "";
+      position: absolute;
+      top: 50px;
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 50%;
+    }
+
+    #pou::before { left: 35px; }
+    #pou::after { right: 35px; }
+
+    .eye {
+      position: absolute;
+      top: 62px;
+      width: 20px;
+      height: 20px;
+      background: black;
+      border-radius: 50%;
+    }
+
+    .eye.left { left: 45px; }
+    .eye.right { right: 45px; }
+
+    .mouth {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 25px;
+      border-bottom: 5px solid #4b3f72;
+      border-radius: 0 0 60px 60px;
+    }
+
+    .controls {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      background: #4b3f72;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #6c63ff;
+      transform: scale(1.05);
+    }
+
+    .stats {
+      margin-top: 15px;
+      color: #4b3f72;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <h1>🐾 Pou Sederhana 🐾</h1>
+
+  <div id="pou">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="mouth"></div>
+  </div>
+
+  <div class="controls">
+    <button onclick="feedPou()">🍎 Makan</button>
+    <button onclick="cleanPou()">🧼 Mandi</button>
+    <button onclick="sleepPou()">💤 Tidur</button>
+  </div>
+
+  <div class="stats">
+    <p>Kelaparan: <span id="hunger">50</span>%</p>
+    <p>Kebersihan: <span id="clean">50</span>%</p>
+    <p>Energi: <span id="energy">50</span>%</p>
+  </div>
+
+  <script>
+    let hunger = 50;
+    let clean = 50;
+    let energy = 50;
+    const hungerText = document.getElementById("hunger");
+    const cleanText = document.getElementById("clean");
+    const energyText = document.getElementById("energy");
+    const pou = document.getElementById("pou");
+
+    function updateStats() {
+      hungerText.textContent = hunger;
+      cleanText.textContent = clean;
+      energyText.textContent = energy;
+    }
+
+    function feedPou() {
+      if (hunger < 100) hunger += 10;
+      if (clean > 0) clean -= 5;
+      pou.style.transform = "scale(1.1)";
+      setTimeout(() => pou.style.transform = "scale(1)", 200);
+      updateStats();
+    }
+
+    function cleanPou() {
+      if (clean < 100) clean += 15;
+      pou.style.background = "#d4b483";
+      setTimeout(() => pou.style.background = "#c49a6c", 400);
+      updateStats();
+    }
+
+    function sleepPou() {
+      pou.style.background = "#8d7966";
+      energy = Math.min(energy + 20, 100);
+      setTimeout(() => {
+        pou.style.background = "#c49a6c";
+        updateStats();
+      }, 1000);
+    }
+
+    // otomatis berkurang setiap beberapa detik
+    setInterval(() => {
+      hunger = Math.max(0, hunger - 2);
+      clean = Math.max(0, clean - 1);
+      energy = Math.max(0, energy - 1);
+      updateStats();
+    }, 4000);
+  </script>
+</body>
+</html>
